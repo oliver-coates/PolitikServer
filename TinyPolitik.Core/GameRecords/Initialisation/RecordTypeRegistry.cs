@@ -25,9 +25,14 @@ public class RecordTypeRegistry
     }
 
 
-    public Type GetTypeFromName<T>(string name) where T : GameRecord
+    public Type GetType<T>(string name) where T : GameRecord
     {
         return _RecordTypeNameRegistry[typeof(T)][name];
+    }
+
+    public bool TryGetType<T>(string name, out Type outType) where T : GameRecord
+    {
+        return _RecordTypeNameRegistry[typeof(T)].TryGetValue(name, out outType);
     }
 
     private void RegisterTypesFromAssembly(Assembly assembly)

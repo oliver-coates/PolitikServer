@@ -1,4 +1,6 @@
 using Microsoft.Extensions.Logging;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace PolitikServer.Core.Serialization;
 
@@ -17,14 +19,16 @@ public class RecordLoader
     private readonly ILogger<RecordLoader> _logger;
     private readonly DefinitionLibrary _definitionLibrary;
     private readonly EntityLibrary _entityLibrary;
+    private readonly RecordTypeRegistry _typeRegistry;
 
     private string _entitiesJson = String.Empty;
 
-    public RecordLoader(DefinitionLibrary definitions, EntityLibrary entities, ILogger<RecordLoader> logger)
+    public RecordLoader(DefinitionLibrary definitions, EntityLibrary entities, ILogger<RecordLoader> logger, RecordTypeRegistry registry)
     {
         _definitionLibrary = definitions;
         _entityLibrary = entities;
         _logger = logger;
+        _typeRegistry = registry;
     }
 
     public void Initialise(ServerInitialisationMode mode)
@@ -99,19 +103,30 @@ public class RecordLoader
             return;
         }
 
-        Dictionary<string, System.Text.Json.Nodes.JsonArray>? deserializedDict = Newtonsoft.Json.JsonConvert.DeserializeObject<Dictionary<string, System.Text.Json.Nodes.JsonArray>>(_entitiesJson); 
-        
+        JObject root = JObject.Parse(_entitiesJson);
+        JsonSerializer serializer = JsonSerializer.CreateDefault();
 
-        if (deserializedDict == null)
-        {
-            _logger.LogError("Could not deserialize entity data.");
-            return;
-        }
+        var entities = new List<GameEntity>();
 
-        foreach (var pair in deserializedDict)
+        foreach (JProperty entityCollection in root.Properties())
         {
-            Console.WriteLine($"For {pair.Key} got {pair.Value.Count}");
-        }
+            if (!_typeRegistry.TryGetType<GameEntity>(entityCollection.Name, out Type entityType))
+            {
+                _logger.LogWarning($"Unknown entity type '{entityCollection.Name}' in save loaded entities; skipping.");
+                continue;
+            }
+
+            if (entityCollection.Value is not JArray array)
+            {
+                _logger.LogError($"Expected an array for '{entityCollection.Name}', but found '{entityCollection.Value.Type}'; skipping.");
+                continue;
+            }
+
+            foreach (JToken element in array)
+            {
+                entities.Add((GameEntity) element.ToObject(entityType, serializer));                
+            }
+        }       
     }
 
     private void LoadDefinition(string path, Type definitionType)
