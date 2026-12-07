@@ -99,9 +99,9 @@ public class RecordLoader
             return;
         }
 
-        // TODO: Implement this
-        Dictionary<string, GameEntity[]>? deserializedDict = Newtonsoft.Json.JsonConvert.DeserializeObject<Dictionary<string, GameEntity[]>>(_entitiesJson); 
+        Dictionary<string, System.Text.Json.Nodes.JsonArray>? deserializedDict = Newtonsoft.Json.JsonConvert.DeserializeObject<Dictionary<string, System.Text.Json.Nodes.JsonArray>>(_entitiesJson); 
         
+
         if (deserializedDict == null)
         {
             _logger.LogError("Could not deserialize entity data.");
@@ -110,7 +110,7 @@ public class RecordLoader
 
         foreach (var pair in deserializedDict)
         {
-            Console.WriteLine($"For {pair.Key} got {pair.Value.Length}");
+            Console.WriteLine($"For {pair.Key} got {pair.Value.Count}");
         }
     }
 

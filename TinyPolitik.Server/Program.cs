@@ -39,6 +39,7 @@ builder.Services.AddSingleton(new CertificateLoader(builder, serverConfig));
 
 // Setup world:
 builder.Services.AddSingleton<GameWorldValidator>();
+builder.Services.AddSingleton<RecordTypeRegistry>();
 builder.Services.AddSingleton<RecordLoader>();
 builder.Services.AddSingleton<DefinitionLibrary>();
 builder.Services.AddSingleton<EntityLibrary>();
