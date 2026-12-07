@@ -100,9 +100,8 @@ public class GameWorldCreator
             if (startingProvince == null)
             {
                 // We couldn't get a starting province for this nation.
-                // TODO: Log some kind of warning here.
-                Console.WriteLine("Warning: Could not find a starting province when creating nations");
-                break;
+                _logger.LogWarning("Could not find a suitable starting province when creating nation {} of {} at world generation.", nationIndex+1, numNationsToSpawn);
+                continue;
             }
             
             Nation newNation = GenerateNation([startingProvince]);
