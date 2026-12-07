@@ -45,7 +45,6 @@ public class AccountStore
         _entityLib = entityLib;
         _logger = logger;
 
-        ServerInitialiser.OnSecondaryInitialise += Initialise;
 
         if (File.Exists(_path))
         {
@@ -54,7 +53,7 @@ public class AccountStore
         }
     }
 
-    private void Initialise(ServerInitialisationMode mode)
+    internal void Initialise(ServerInitialisationMode mode)
     {
         TryLoad();
     }

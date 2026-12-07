@@ -27,8 +27,6 @@ public class TurnManager
         _config = config;
         _logger = logger;
 
-        ServerInitialiser.OnPrimarlyInitialise += Initialise;
-
         // Convert turn times from string format e.g. "12:30" into int tuples of hour/minute
         turnTimes = new Tuple<int, int>[config.TurnTimesLocal.Length];
         

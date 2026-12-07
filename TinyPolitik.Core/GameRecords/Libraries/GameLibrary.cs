@@ -197,7 +197,6 @@ public abstract class GameLibrary<LibType> where LibType : GameRecord
     
     public virtual string ToJson()
     {
-        // Libtype is GameDefinition here
         Dictionary<string, LibType[]> dict = new();
 
         foreach ((Type t, List<LibType> objects) in _typeDict)

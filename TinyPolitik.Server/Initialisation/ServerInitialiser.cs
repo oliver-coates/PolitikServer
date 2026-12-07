@@ -8,24 +8,24 @@ namespace PolitikServer.Core;
 public static class ServerInitialiser
 {
 
-    /// <summary>
-    /// Primary Initialisation occurs prior to the game world being initialised.
-    /// </summary>
-    public static event Action<ServerInitialisationMode>? OnPrimarlyInitialise;
-
-    /// <summary>
-    /// Secondary initialisation occurs after the game world has been initialised.
-    /// </summary>
-    public static event Action<ServerInitialisationMode>? OnSecondaryInitialise;
-
-
     public static ServerInitialisationMode InitialisePrimary(WebApplication app)
     {
         Validate(app);
 
+        // Get the server initialisation mode:
+        ServerInitialisationMode mode = GetServerInitialisationMode(app);
+
+        // Run Primary initialisation:
+        app.Services.GetRequiredService<TurnManager>().Initialise(mode);
+
+        return mode;
+    }
+
+    private static ServerInitialisationMode GetServerInitialisationMode(WebApplication app)
+    {
         ServerInitialisationMode mode;
 
-        var backupManager = app.Services.GetRequiredService<TurnBackupManager>(); 
+        var backupManager = app.Services.GetRequiredService<TurnBackupManager>();
 
         if (backupManager.DoBackupsExist() && backupManager.TryGetLastGamestateBackup(out string json))
         {
@@ -37,17 +37,15 @@ public static class ServerInitialiser
         }
         else
         {
-            mode = new InitialiseNewWorld();            
+            mode = new InitialiseNewWorld();
         }
-
-        OnPrimarlyInitialise?.Invoke(mode);
 
         return mode;
     }
 
-    public static void InitialiseSecondary(ServerInitialisationMode mode)
+    public static void InitialiseSecondary(WebApplication app, ServerInitialisationMode mode)
     {
-        OnSecondaryInitialise?.Invoke(mode);
+        app.Services.GetRequiredService<AccountStore>().Initialise(mode);
     }
 
     private static void Validate(WebApplication app)

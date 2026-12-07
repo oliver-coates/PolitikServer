@@ -1,3 +1,5 @@
+using Microsoft.Extensions.Logging;
+
 namespace PolitikServer.Core.Serialization;
 
 /// <summary>
@@ -5,26 +7,27 @@ namespace PolitikServer.Core.Serialization;
 /// </summary>
 public class RecordLoader
 {
-    public enum LoadMethod
+    private enum LoadMethod
     {
         DefinitionsOnly, // Only attempts to load game definitions.
         AllRecords // Attempts to load all records, including entities.
     }
 
+
+    private readonly ILogger<RecordLoader> _logger;
     private readonly DefinitionLibrary _definitionLibrary;
     private readonly EntityLibrary _entityLibrary;
 
     private string _entitiesJson = String.Empty;
 
-    public RecordLoader(DefinitionLibrary definitions, EntityLibrary entities)
+    public RecordLoader(DefinitionLibrary definitions, EntityLibrary entities, ILogger<RecordLoader> logger)
     {
         _definitionLibrary = definitions;
         _entityLibrary = entities;
-
-        WorldInitialiser.OnInitialiseMain += OnServerInitialisation;
+        _logger = logger;
     }
 
-    public void OnServerInitialisation(ServerInitialisationMode mode)
+    public void Initialise(ServerInitialisationMode mode)
     {
         if (mode is InitialiseFromBackup backup)
         {
@@ -48,6 +51,7 @@ public class RecordLoader
             // Load all definition files into memory
             LoadAllDefinitions();
 
+            // If we are loading all records, then load them:
             if (method == LoadMethod.AllRecords)
             {
                 LoadAllEntities();
@@ -91,11 +95,23 @@ public class RecordLoader
     {
         if (_entitiesJson == String.Empty)
         {
-            throw new Exception("Entities are attempting to be loaded, but no entity data has been declared.");
+            _logger.LogError("Entities are attempting to be loaded, but no entity data has been registered.");   
+            return;
         }
 
         // TODO: Implement this
-        Console.WriteLine("Todo: Implement entity backup loading here");
+        Dictionary<string, GameEntity[]>? deserializedDict = Newtonsoft.Json.JsonConvert.DeserializeObject<Dictionary<string, GameEntity[]>>(_entitiesJson); 
+        
+        if (deserializedDict == null)
+        {
+            _logger.LogError("Could not deserialize entity data.");
+            return;
+        }
+
+        foreach (var pair in deserializedDict)
+        {
+            Console.WriteLine($"For {pair.Key} got {pair.Value.Length}");
+        }
     }
 
     private void LoadDefinition(string path, Type definitionType)

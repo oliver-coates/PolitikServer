@@ -10,8 +10,6 @@ public class ProvinceDevelopmentResolver
     {
         _definitions = definitions;
         _rangeDict = new();
-
-        WorldInitialiser.OnInitialiseEarly += Initialise;
     }
 
     public void Initialise(ServerInitialisationMode mode)

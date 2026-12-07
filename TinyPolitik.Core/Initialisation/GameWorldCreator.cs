@@ -18,8 +18,6 @@ public class GameWorldCreator
         _definitions = definitions;
         _entities = entities;
         _provinceDevelopmentResolver = developmentResolver;
-
-        WorldInitialiser.OnInitialiseLate += Initialise;
     }
 
     public void Initialise(ServerInitialisationMode mode)

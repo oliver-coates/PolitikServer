@@ -78,8 +78,8 @@ var app = builder.Build();
 
 // --- Initialise everything:
 var mode = ServerInitialiser.InitialisePrimary(app);
-WorldInitialiser.Initialise(mode);
-ServerInitialiser.InitialiseSecondary(mode);
+WorldInitialiser.Initialise(app, mode);
+ServerInitialiser.InitialiseSecondary(app, mode);
 
 // This world backup is useful for running serverless on the client, but not needed for server operation
 string worldJson = app.Services.GetRequiredService<DefinitionLibrary>().ToJson();
