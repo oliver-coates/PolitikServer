@@ -1,19 +1,22 @@
 using Microsoft.Extensions.Logging;
 using PolitikServer.Core;
 
-namespace PolitikServer.TurnResolution;
+namespace PolitikServer.TurnResolution.Economy;
 
 public class EconomyResolver
 {
     private readonly ILogger<EconomyResolver> _logger;
     private readonly EntityLibrary _entities;
     private readonly DefinitionLibrary _definitions;
+    private readonly ResourceTally _resourceTally;
+
 
     public EconomyResolver(ILogger<EconomyResolver> logger, EntityLibrary entityLibrary, DefinitionLibrary definitionLibrary)
     {
         _logger = logger;
         _entities = entityLibrary;
         _definitions = definitionLibrary;
+        _resourceTally = new ResourceTally(_definitions);
     }
 
     internal void Tick()
@@ -55,7 +58,7 @@ public class EconomyResolver
             power += level.PowerProduced;
             money += (int) MathF.Floor(province.population * population_tax_rate);
 
-            _logger.LogInformation("Province '{province}' provides {power} power and ${money} this turn.", province.UniqueIdentifier, power, money);
+            _logger.LogInformation("Province '{province}' provides {power} power and ${money} this turn to {nation}.", province.UniqueIdentifier, power, money, nation.nameShort);
         }
 
         economy.passiveMoney = money;
@@ -107,33 +110,10 @@ public class EconomyResolver
     /// <param name="nation"></param>
     private void CalculateResourcesExtracted(ref NationalEconomy economy, Nation nation)
     {
-        Dictionary<StrategicResource, int> produced = new();
+        _resourceTally.Flush();
+
+        Dictionary<StrategicResource, int> produced = _resourceTally.CalculateNationExtraction(nation);
         
-        // Assign all resources to the dictionary
-        foreach (StrategicResource resource in _definitions.GetAll<StrategicResource>())
-        {
-            produced.Add(resource, 0);
-        }
-
-        foreach (ProvinceEntity provinceEntity in nation.provincesControlled.Get())
-        {
-            // Province development level provides additional resources:
-            ProvinceDevelopmentLevel developmentLevel = provinceEntity.developmentLevel.Get();
-            int resourcesFromPopulation = developmentLevel.ResourcesProvided;
-
-            foreach (ProvinceFeature feature in provinceEntity.definition.Get().Features.Get())
-            {
-                foreach (StrategicResource resource in feature.StrategicResources)
-                {
-                    // We can add additional logic in here, some buildings might give resource bonus...
-                    int amount = resourcesFromPopulation;
-
-                    produced[resource] += amount;
-                }
-            }
-            
-        }
-
         economy.producedResources = produced;
     }
 }
