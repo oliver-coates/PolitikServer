@@ -11,13 +11,15 @@ public class GameWorldCreator
     private readonly DefinitionLibrary _definitions;
     private readonly EntityLibrary _entities;
     private readonly ProvinceDevelopmentResolver _provinceDevelopmentResolver;
+    private readonly NationCreator _nationCreator;
 
-    public GameWorldCreator(ILogger<GameWorldCreator> logger, DefinitionLibrary definitions, EntityLibrary entities, ProvinceDevelopmentResolver developmentResolver)
+    public GameWorldCreator(ILogger<GameWorldCreator> logger, DefinitionLibrary definitions, EntityLibrary entities, ProvinceDevelopmentResolver developmentResolver, NationCreator nationCreator)
     {
         _logger = logger;
         _definitions = definitions;
         _entities = entities;
         _provinceDevelopmentResolver = developmentResolver;
+        _nationCreator = nationCreator;
     }
 
     public void Initialise(ServerInitialisationMode mode)
@@ -72,7 +74,7 @@ public class GameWorldCreator
             level
         );
 
-        _logger.LogInformation("Initialised new province: {newProvince}", newProvince);
+        _logger.LogInformation("Initialised new province: {newProvince}", newProvince.GetReadableName());
 
         return newProvince;
     }
@@ -102,7 +104,9 @@ public class GameWorldCreator
                 continue;
             }
             
-            Nation newNation = GenerateNation([startingProvince]);
+            NationCreateAtGameStart reason = new NationCreateAtGameStart([startingProvince]); 
+            
+            Nation newNation = _nationCreator.GenerateNation(reason);
             _entities.Add<Nation>(newNation);
         }
         
@@ -196,29 +200,7 @@ public class GameWorldCreator
         }        
     }
 
-    private Nation GenerateNation(ProvinceEntity[] provinces)
-    {
-        Nation.Decoration randDecoration = RandomCountryGenerator.Generate();
-        ProvinceEntity capitol = RandomUtil.Pick(provinces);
-
-        Nation newNation = new(
-            null,
-            randDecoration,
-            provinces,
-            capitol
-        );
-
-        // Register the new nation with all of its controlled provinces
-        foreach (ProvinceEntity controlledProvince in provinces)
-        {
-            controlledProvince.occupierNation.Set(newNation);
-            controlledProvince.ownerNation.Set(newNation);
-        }
-
-        _logger.LogInformation("Initialised new nation: {newNation}", newNation);
-
-        return newNation;
-    }
+    
 
 
 }

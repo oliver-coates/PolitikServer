@@ -49,7 +49,7 @@ public class EconomyResolver
         int power = 0;
         int money = 0;
 
-        float population_tax_rate = WorldConfig.GetFloat("economy_population_tax_rate");
+        float population_tax_rate = Math.Clamp(WorldConfig.GetFloat("economy_population_tax_rate"), 0, 100f);
 
         foreach (ProvinceEntity province in nation.provincesControlled.Get())
         {

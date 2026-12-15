@@ -8,9 +8,9 @@ public class ProvinceDevelopmentLevel : GameDefinition
     public readonly int PowerProduced;
     public readonly float PopulationGrowthMultiplier;
 
-    public ProvinceDevelopmentLevel(string UniqueIdentifier, int PopulationThreshold, int ResourcesProvided, int BuildingSlots, int PowerProduced, float PopulationGrowthMultiplier) : base(UniqueIdentifier)
+    public ProvinceDevelopmentLevel(string UniqueIdentifier, int PropulationThreshold, int ResourcesProvided, int BuildingSlots, int PowerProduced, float PopulationGrowthMultiplier) : base(UniqueIdentifier)
     {
-        this.PopulationThreshold = PopulationThreshold;
+        this.PopulationThreshold = PropulationThreshold;
         this.ResourcesProvided = ResourcesProvided;
         this.BuildingSlots = BuildingSlots;
         this.PowerProduced = PowerProduced;

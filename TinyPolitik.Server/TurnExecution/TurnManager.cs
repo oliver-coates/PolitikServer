@@ -21,11 +21,13 @@ public class TurnManager
 
     private readonly ServerConfig _config;
     private readonly ILogger<TurnManager> _logger;
+    private readonly TurnState _turnState;
 
-    public TurnManager(ServerConfig config, ILogger<TurnManager> logger)
+    public TurnManager(ServerConfig config, ILogger<TurnManager> logger, TurnState turnState)
     {
         _config = config;
         _logger = logger;
+        _turnState = turnState;
 
         // Convert turn times from string format e.g. "12:30" into int tuples of hour/minute
         turnTimes = new Tuple<int, int>[config.TurnTimesLocal.Length];
@@ -126,6 +128,7 @@ public class TurnManager
     public void AdvanceToNextTurn()
     {
         turnNumber += 1;
+        _turnState.Advance();
 
         DetermineNextScheduledTurnTime();
      

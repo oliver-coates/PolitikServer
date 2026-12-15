@@ -10,9 +10,9 @@ public static class WorldInitialiser
 
     public static void Initialise(WebApplication app, ServerInitialisationMode mode)
     {
-        app.Services.GetRequiredService<ProvinceDevelopmentResolver>().Initialise(mode);
-        
         app.Services.GetRequiredService<RecordLoader>().Initialise(mode);
+
+        app.Services.GetRequiredService<ProvinceDevelopmentResolver>().Initialise(mode);
         
         app.Services.GetRequiredService<GameWorldCreator>().Initialise(mode);
     }

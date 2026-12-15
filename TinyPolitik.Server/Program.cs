@@ -45,6 +45,7 @@ builder.Services.AddSingleton<RecordLoader>();
 builder.Services.AddSingleton<DefinitionLibrary>();
 builder.Services.AddSingleton<EntityLibrary>();
 builder.Services.AddSingleton<GameWorldCreator>();
+builder.Services.AddSingleton<NationCreator>();
 builder.Services.AddSingleton<TurnManager>();
 builder.Services.AddSingleton<NationClaimManager>();
 
@@ -54,6 +55,7 @@ builder.Services.AddSingleton<ProvinceTurnResolver>();
 builder.Services.AddSingleton<TurnResolver>();
 
 // Setup turn management
+builder.Services.AddSingleton<TurnState>();
 builder.Services.AddSingleton<TurnProcessor>();
 builder.Services.AddSingleton<TurnBackupManager>();
 
@@ -182,8 +184,5 @@ authed.MapPost("/nations/{nationId}/abandon",
 // --- End routes
 
 app.Services.GetRequiredService<CertificateLoader>().NotifyInConsole();
-
-var testEntities = app.Services.GetService<EntityLibrary>()?.ToJson();
-var testDefinitions = app.Services.GetService<DefinitionLibrary>()?.ToJson();
 
 app.Run();

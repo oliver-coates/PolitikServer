@@ -19,7 +19,7 @@ public class ProvinceDevelopmentResolver
         ProvinceDevelopmentLevel[] levels = _definitions.GetAll<ProvinceDevelopmentLevel>();
 
         // Order development levels by the ones with the lowest population thresholds first.
-        ProvinceDevelopmentLevel[] orderedLevels = levels.OrderByDescending(s => s.PopulationThreshold).ToArray();
+        ProvinceDevelopmentLevel[] orderedLevels = levels.OrderBy(s => s.PopulationThreshold).ToArray();
 
         // Assign tuples to the dictionary defining the population ranges of each development level.
         // I.e the first goes from pop 0 -> 9,999, and then next from 10,000 -> 99,999 etc
@@ -41,7 +41,6 @@ public class ProvinceDevelopmentResolver
                 max = nextLevel.PopulationThreshold-1;
             }
 
-            Console.WriteLine($"Level '{currentLevel.GetReadableName()}' between {min} and {max}");
             _rangeDict.Add(new Tuple<int, int>(min, max), currentLevel);
         }
         
