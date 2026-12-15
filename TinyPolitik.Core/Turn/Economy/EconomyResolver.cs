@@ -93,14 +93,17 @@ public class EconomyResolver
 
     private void CalculatePowerFulfillment(ref NationalEconomy economy)
     {
-        float rawFulfillment = economy.powerGeneration / economy.powerConsumption;
-
-        if (rawFulfillment == float.NaN)
+        float fulfillment;
+        if (economy.powerGeneration == 0 || economy.powerConsumption == 0)
         {
-            rawFulfillment = 0f;
+            fulfillment = 0;
+        }
+        else
+        {
+            fulfillment = Math.Clamp(economy.powerGeneration / economy.powerConsumption, 0.0f, 1f);
         }
 
-        economy.powerFulfillment = Math.Clamp(rawFulfillment, 0.0f, 0.0f);        
+        economy.powerFulfillment = fulfillment;
     }
 
     /// <summary>
