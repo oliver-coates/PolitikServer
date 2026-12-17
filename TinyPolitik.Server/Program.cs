@@ -50,9 +50,9 @@ builder.Services.AddSingleton<TurnManager>();
 builder.Services.AddSingleton<NationClaimManager>();
 
 // Setup turn resolution:
+builder.Services.AddSingleton<TurnResolver>();
 builder.Services.AddSingleton<EconomyResolver>();
 builder.Services.AddSingleton<ProvinceTurnResolver>();
-builder.Services.AddSingleton<TurnResolver>();
 builder.Services.AddSingleton<NationHistoryResolver>();
 builder.Services.AddSingleton<PowerStatusResolver>();
 builder.Services.AddSingleton<NationScoreResolver>();
