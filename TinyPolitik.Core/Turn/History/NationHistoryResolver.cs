@@ -40,7 +40,7 @@ public class NationHistoryResolver
         int numProvinces = nation.provincesOwned.Get().Count;
         int averagePopulation = (int) (economy.totalPopulation / numProvinces);
 
-        return new NationHistoryEntry()
+        NationHistoryEntry entry = new NationHistoryEntry()
         {
             turnNum = _turnState.CurrentTurn,
 
@@ -52,6 +52,10 @@ public class NationHistoryResolver
             totalPopulation = economy.totalPopulation,
             averagePopulation = averagePopulation,
         };
+
+        entry.totalScore = CalculateTotalScore(entry);
+
+        return entry;
     }
 
     private int CalculateIndustrialScore(Nation nation)
@@ -69,5 +73,22 @@ public class NationHistoryResolver
         return totalScore;
     }
 
+    private int CalculateTotalScore(NationHistoryEntry entry)
+    {
+        // For now, we will just calculate score as:
+        
+        int totalScore = 0;
+
+        // 10 pts per industrial capacity
+        totalScore += 10 * entry.industrialCapacity;
+        
+        // 1 pt per 10,000 pop
+        totalScore += (int) (0.0001f * entry.totalPopulation);
+        
+        // 25 pt per province controlled
+        totalScore += 25 * entry.numProvinces;
+
+        return totalScore;
+    }
 
 }
