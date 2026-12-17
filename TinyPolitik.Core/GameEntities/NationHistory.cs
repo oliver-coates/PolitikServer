@@ -5,21 +5,25 @@ namespace PolitikServer.Core;
 /// </summary>
 public class NationHistory : GameEntity
 {
-    public readonly SerializedField<Nation> Nation;
+    public SerializedNullableField<Nation> Nation { get; private set; }
+
+    public readonly List<NationHistoryEntry> HistoryEntries;
 
     public readonly int TurnCreated; 
 
     [Newtonsoft.Json.JsonConstructor]
-    public NationHistory(string UniqueIdentifier, SerializedField<Nation> Nation, int TurnCreated) : base (UniqueIdentifier)
+    public NationHistory(string UniqueIdentifier, SerializedNullableField<Nation> Nation, int TurnCreated, List<NationHistoryEntry> HistoryEntries) : base (UniqueIdentifier)
     {
         this.Nation = Nation;
-        this.TurnCreated = TurnCreated; 
+        this.TurnCreated = TurnCreated;
+        this.HistoryEntries = HistoryEntries;
     }
 
-    public NationHistory(string UniqueIdentifier, Nation nation, int turnCreated) : base(UniqueIdentifier)
+    public NationHistory(int turnCreated) : base(Guid.NewGuid().ToString())
     {
-        this.Nation = new(nation);
+        this.Nation = new(null);
         this.TurnCreated = turnCreated;
+        this.HistoryEntries = new();
     }
 
     public override string GetReadableName()
@@ -30,5 +34,10 @@ public class NationHistory : GameEntity
     internal override void Deserialize()
     {
         Nation.Load();
+    }
+
+    internal void AddHistoryEntry(NationHistoryEntry newEntry)
+    {
+        HistoryEntries.Add(newEntry);
     }
 }

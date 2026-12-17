@@ -53,6 +53,7 @@ builder.Services.AddSingleton<NationClaimManager>();
 builder.Services.AddSingleton<EconomyResolver>();
 builder.Services.AddSingleton<ProvinceTurnResolver>();
 builder.Services.AddSingleton<TurnResolver>();
+builder.Services.AddSingleton<NationHistoryResolver>();
 
 // Setup turn management
 builder.Services.AddSingleton<TurnState>();

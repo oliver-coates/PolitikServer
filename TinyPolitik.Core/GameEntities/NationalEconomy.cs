@@ -19,11 +19,15 @@ public class NationalEconomy : GameEntity
     /// </summary>
     [Newtonsoft.Json.JsonIgnore] public float powerFulfillment;
 
+    /// <summary>
+    /// Total population, including both owned and controlled provinces.
+    /// </summary>
+    public required long totalPopulation;
     
     /// <summary>
     /// Revenue gained passively from controlled provinces.
     /// </summary>
-    public required int passiveMoney;
+    public required int taxRevenue;
 
     /// <summary>
     /// Power gained passively from controlled provinces.
@@ -38,12 +42,13 @@ public class NationalEconomy : GameEntity
 
 
     [Newtonsoft.Json.JsonConstructor]
-    public NationalEconomy(string UniqueIdentifier, int money, int powerGeneration, int powerConsumption) : base(UniqueIdentifier)
+    public NationalEconomy(string UniqueIdentifier, int money, int powerGeneration, int powerConsumption, long totalPopulation) : base(UniqueIdentifier)
     {
         this.money = money;
 
         this.powerGeneration = powerGeneration;
         this.powerConsumption = powerConsumption;
+        this.totalPopulation = totalPopulation;
     }
 
     [System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -53,6 +58,7 @@ public class NationalEconomy : GameEntity
 
         powerGeneration = 0;
         powerConsumption = 0;
+        totalPopulation = 0;
         producedResources = [];
     }
 

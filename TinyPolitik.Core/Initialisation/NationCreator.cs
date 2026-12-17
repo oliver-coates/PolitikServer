@@ -23,12 +23,14 @@ public class NationCreator
     {
         Nation.Decoration randDecoration = RandomCountryGenerator.Generate();
         ProvinceEntity capitol = RandomUtil.Pick(creation.Provinces);
-
+        NationHistory history = new NationHistory(_turnState.CurrentTurn);
+     
         Nation newNation = new(
             null,
             randDecoration,
             creation.Provinces,
-            capitol
+            capitol,
+            history
         );
 
         // Register the new nation with all of its controlled provinces
@@ -40,8 +42,6 @@ public class NationCreator
 
         _logger.LogInformation($"Initialised new nation: '{newNation.nameLong}'. Reason: '{creation.LoggerCreationDescription}'");
 
-        // Setup the history for this new nation
-        NationHistory history = new NationHistory(Guid.NewGuid().ToString(), newNation, _turnState.CurrentTurn);
         _entityLibrary.Add<NationHistory>(history);
 
         return newNation;

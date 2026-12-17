@@ -20,6 +20,7 @@ public class Nation : GameEntity
     public required SerializedField<ProvinceEntity> capitalProvince;
 
     public readonly SerializedField<NationalEconomy> economy;
+    public readonly SerializedField<NationHistory> history;
 
 
     [Newtonsoft.Json.JsonConstructor]
@@ -41,10 +42,14 @@ public class Nation : GameEntity
         this.capitalProvince = captialProvince;
         
         this.economy = economy;
+
+        Console.WriteLine("TODO: Implement serializing nation history.");
+
+        this.history = new SerializedField<NationHistory>(new NationHistory(0));
     }
 
     [System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
-    public Nation(string? playerId, Decoration decoration, IReadOnlyList<ProvinceEntity> provinces, ProvinceEntity captialProvince) : base(Guid.NewGuid().ToString())
+    public Nation(string? playerId, Decoration decoration, IReadOnlyList<ProvinceEntity> provinces, ProvinceEntity captialProvince, NationHistory history) : base(Guid.NewGuid().ToString())
     {
         this.playerId = playerId;
         this.nameLong = decoration.nameLong;
@@ -57,8 +62,8 @@ public class Nation : GameEntity
         this.provincesOwned = new SerializedList<ProvinceEntity>(provinces);
         this.capitalProvince = new SerializedField<ProvinceEntity>(captialProvince);
         
-        var economy = new NationalEconomy();
-        this.economy = new SerializedField<NationalEconomy>(economy);
+        this.economy = new SerializedField<NationalEconomy>(new NationalEconomy());
+        this.history = new SerializedField<NationHistory>(history);
     }
 
     public override string GetReadableName()
