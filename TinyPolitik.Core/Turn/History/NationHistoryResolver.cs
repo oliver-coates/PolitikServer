@@ -43,52 +43,21 @@ public class NationHistoryResolver
         NationHistoryEntry entry = new NationHistoryEntry()
         {
             turnNum = _turnState.CurrentTurn,
+            totalScore = nation.score.totalScore,
 
             powerConsumption = economy.powerConsumption,
             powerProduction = economy.powerGeneration,
-            industrialCapacity = CalculateIndustrialScore(nation),
+            industrialCapacity = nation.score.industrialCapacity,
 
             numProvinces = numProvinces,
             totalPopulation = economy.totalPopulation,
             averagePopulation = averagePopulation,
         };
 
-        entry.totalScore = CalculateTotalScore(entry);
 
         return entry;
     }
 
-    private int CalculateIndustrialScore(Nation nation)
-    {
-        int totalScore = 0;
-
-        foreach (ProvinceEntity province in nation.provincesControlled.Get())
-        {
-            foreach (BuildingEntity buildingEntity in province.buildings)
-            {
-                totalScore += buildingEntity.level;
-            }
-        }
-
-        return totalScore;
-    }
-
-    private int CalculateTotalScore(NationHistoryEntry entry)
-    {
-        // For now, we will just calculate score as:
-        
-        int totalScore = 0;
-
-        // 10 pts per industrial capacity
-        totalScore += 10 * entry.industrialCapacity;
-        
-        // 1 pt per 10,000 pop
-        totalScore += (int) (0.0001f * entry.totalPopulation);
-        
-        // 25 pt per province controlled
-        totalScore += 25 * entry.numProvinces;
-
-        return totalScore;
-    }
+    
 
 }

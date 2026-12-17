@@ -10,14 +10,19 @@ public class TurnResolver
     private readonly ProvinceTurnResolver _provinceResolver;
     private readonly EconomyResolver _economyResolver;
     private readonly NationHistoryResolver _historyResolver;
+    private readonly PowerStatusResolver _powerStatusResolver;
+    private readonly NationScoreResolver _nationScoreResolver;
 
 
-    public TurnResolver(ILogger<TurnResolver> logger, ProvinceTurnResolver provinceTurnResolver, EconomyResolver economyResolver, NationHistoryResolver historyResolver)
+    public TurnResolver(ILogger<TurnResolver> logger, ProvinceTurnResolver provinceTurnResolver, EconomyResolver economyResolver, NationHistoryResolver historyResolver,
+            PowerStatusResolver powerStatusResolver, NationScoreResolver nationScoreResolver)
     {
         _logger = logger;
         _provinceResolver = provinceTurnResolver;
         _economyResolver = economyResolver;
         _historyResolver = historyResolver;
+        _powerStatusResolver = powerStatusResolver;
+        _nationScoreResolver = nationScoreResolver;
     }
 
     public void NextTurn()
@@ -29,6 +34,9 @@ public class TurnResolver
         _provinceResolver.TickProvinceLevel();
 
         _economyResolver.Tick();
+
+        _nationScoreResolver.Tick();
+        _powerStatusResolver.Tick();
 
         _historyResolver.Tick();
 

@@ -14,6 +14,10 @@ public class Nation : GameEntity
     public required string colorTertiary;
     public required string noun;
 
+    /// <summary>
+    /// Keeps track of the different score elements of this nation. Not serialized (serialized in history instead).
+    /// </summary>
+    [Newtonsoft.Json.JsonIgnore] public required NationScore score; 
 
     public required SerializedList<ProvinceEntity> provincesControlled;
     public required SerializedList<ProvinceEntity> provincesOwned;
@@ -42,6 +46,7 @@ public class Nation : GameEntity
         this.capitalProvince = captialProvince;
         
         this.economy = economy;
+        score = new();
 
         Console.WriteLine("TODO: Implement serializing nation history.");
 
@@ -64,6 +69,8 @@ public class Nation : GameEntity
         
         this.economy = new SerializedField<NationalEconomy>(new NationalEconomy());
         this.history = new SerializedField<NationHistory>(history);
+
+        score = new();
     }
 
     public override string GetReadableName()

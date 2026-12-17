@@ -3,7 +3,8 @@ namespace PolitikServer.TurnResolution;
 public class NationHistoryEntry
 {
     public required int turnNum;
-    public int totalScore { get; internal set; }
+    
+    public required int totalScore;
 
     // --- MILITARY:
 
