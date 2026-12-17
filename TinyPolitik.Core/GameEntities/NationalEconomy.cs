@@ -31,7 +31,8 @@ public class NationalEconomy : GameEntity
     public required int passivePower;
 
     /// <summary>
-    /// Dictionary of all strategic resources in the game and how many we producted this turn
+    /// Dictionary of all strategic resources in the game and how many we producted this turn.
+    /// Not serialized.
     /// </summary>
     [Newtonsoft.Json.JsonIgnore] public required Dictionary<StrategicResource, int> producedResources;
 

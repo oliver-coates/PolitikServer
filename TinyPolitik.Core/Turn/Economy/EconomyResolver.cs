@@ -72,6 +72,10 @@ public class EconomyResolver
 
         foreach (ProvinceEntity province in nation.provincesControlled.Get())
         {
+            // Add passive power generation from province development level:
+            totalProduction += province.developmentLevel.Get().PowerProduced;
+
+            // Add generation / consumption of all buildings
             foreach (BuildingEntity building in province.buildings.Get())
             {
                 ProductionMode? productionMode = building.productionMode.Get();
