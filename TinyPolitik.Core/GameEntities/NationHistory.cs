@@ -9,6 +9,13 @@ public class NationHistory : GameEntity
 
     public readonly int TurnCreated; 
 
+    [Newtonsoft.Json.JsonConstructor]
+    public NationHistory(string UniqueIdentifier, SerializedField<Nation> Nation, int TurnCreated) : base (UniqueIdentifier)
+    {
+        this.Nation = Nation;
+        this.TurnCreated = TurnCreated; 
+    }
+
     public NationHistory(string UniqueIdentifier, Nation nation, int turnCreated) : base(UniqueIdentifier)
     {
         this.Nation = new(nation);

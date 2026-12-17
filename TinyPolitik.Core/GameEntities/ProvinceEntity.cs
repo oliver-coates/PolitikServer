@@ -27,8 +27,7 @@ public class ProvinceEntity : GameEntity
     public ProvinceEntity(string UniqueIdentifier, int population, SerializedField<ProvinceDefinition> province, 
         SerializedList<ProvinceEntity> connectedProvinces, SerializedNullableField<Nation?> ownerNation, 
         SerializedNullableField<Nation?> occupierNation, 
-        SerializedField<ProvinceDevelopmentLevel> developmentLevel, bool isOccupied,
-        string[] buildings) : base(UniqueIdentifier)
+        SerializedField<ProvinceDevelopmentLevel> developmentLevel, bool isOccupied) : base(UniqueIdentifier)
     {
         this.definition = province;
         this.connectedProvinces = connectedProvinces;
